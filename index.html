@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>10 dias com você 💕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#fff0f3;--bg2:#ffd9e3;--card:#ffffff;--ink:#4a1f33;--mute:#9a6a7d;
+  --acc:#e0457b;--acc2:#ff8fab;--soft:#ffe3ea;--lock:#f3dfe5;--on-acc:#ffffff;
+  --shadow:0 6px 22px rgba(224,69,123,.16);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg1:#2b1322;--bg2:#3d1a2f;--card:#4a2038;--ink:#ffe8ef;--mute:#d6a3b8;
+    --acc:#ff7aa2;--acc2:#e0457b;--soft:#5a2a44;--lock:#3a1a2c;--on-acc:#2b1322;
+    --shadow:0 6px 22px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg1:#2b1322;--bg2:#3d1a2f;--card:#4a2038;--ink:#ffe8ef;--mute:#d6a3b8;
+  --acc:#ff7aa2;--acc2:#e0457b;--soft:#5a2a44;--lock:#3a1a2c;--on-acc:#2b1322;
+  --shadow:0 6px 22px rgba(0,0,0,.35);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:var(--ink);
+  font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5}
+main{max-width:560px;margin:0 auto;padding:28px 18px 60px}
+header{text-align:center;padding:10px 0 22px}
+h1{font-family:'Caveat','Brush Script MT',cursive;font-size:3.1rem;line-height:1;margin:0 0 8px;color:var(--acc);font-weight:700}
+.sub{margin:0;color:var(--mute);font-size:1rem}
+.status{display:inline-block;margin-top:16px;background:var(--card);padding:10px 18px;border-radius:999px;box-shadow:var(--shadow);font-weight:700}
+.beat{display:inline-block;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.25)}28%{transform:scale(1)}42%{transform:scale(1.18)}}
+.tiles{display:flex;justify-content:center;gap:8px;margin-top:20px}
+.tile{flex:1;max-width:64px;aspect-ratio:1;display:grid;place-items:center;border-radius:14px;font-family:'Caveat','Brush Script MT',cursive;font-size:2.2rem;font-weight:700;background:var(--lock);color:var(--mute);opacity:.7;transition:all .6s}
+.tile.on{background:var(--acc);color:var(--on-acc);opacity:1;box-shadow:0 0 14px var(--acc2)}
+.cap{font-size:.88rem;margin-top:10px}
+.card{background:var(--card);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:var(--shadow);border:2px solid transparent}
+.card.today{border-color:var(--acc)}
+.card.locked{background:var(--lock);box-shadow:none}
+.top{display:flex;align-items:center;gap:14px}
+.badge{flex:none;width:54px;height:54px;border-radius:18px;background:var(--soft);display:grid;place-items:center;font-size:1.7rem}
+.card.locked .badge{filter:grayscale(.6);opacity:.8}
+.dn{font-family:'Caveat','Brush Script MT',cursive;font-size:1.65rem;font-weight:700;line-height:1.1}
+.dd{color:var(--mute);font-size:.92rem}
+.btn{display:block;width:100%;margin-top:14px;padding:14px 16px;border:0;border-radius:16px;font:700 1.05rem 'Nunito',system-ui,sans-serif;
+  background:var(--acc);color:var(--on-acc);cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn[disabled]{background:transparent;color:var(--mute);cursor:not-allowed;border:2px dashed var(--mute);font-weight:600}
+.btn.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(224,69,123,.45)}50%{box-shadow:0 0 0 10px rgba(224,69,123,0)}}
+.reveal{margin-top:14px}
+.quote{font-family:'Caveat','Brush Script MT',cursive;font-size:1.55rem;line-height:1.2;color:var(--acc);margin:0 0 12px;text-align:center}
+.it{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--soft);opacity:0;transform:translateY(8px);animation:in .5s ease forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.it span.e{font-size:1.4rem;flex:none;width:32px;text-align:center}
+.it b{display:block;font-size:.85rem;color:var(--mute);font-weight:600}
+.pl{display:block;margin-top:2px;font-size:.9rem;color:var(--acc);font-weight:700}
+.pl.lk{color:var(--mute);font-weight:600}
+.hidden{display:none}
+.note{text-align:center;color:var(--mute);font-size:.85rem;margin-top:26px}
+.fly{position:fixed;pointer-events:none;font-size:1.6rem;z-index:20;animation:fly 1.6s ease-out forwards}
+@keyframes fly{from{opacity:1;transform:translateY(0) scale(.6)}to{opacity:0;transform:translateY(-160px) scale(1.3)}}
+@media (prefers-reduced-motion:reduce){.beat,.btn.pulse{animation:none}.it{animation-duration:.01s}.fly{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Clara, 10 dias com você <span class="beat">💕</span></h1>
+    <p class="sub">Seu nome quer dizer luz, e você vai iluminar Aracaju de 26/12 a 04/01. Você pode espiar os dias quando quiser, mas o nome dos lugares só aparece no dia.</p>
+    <div class="status" id="status"></div>
+    <div class="tiles" id="tiles"></div>
+    <p class="sub cap">A cada dois dias, uma letra do seu nome se acende. No último dia, Clara fica completa.</p>
+  </header>
+  <div id="list"></div>
+  <p class="note" id="note">Feito com carinho, pra você. 🌷<br>Feito por: mourasamp</p>
+</main>
+<script>
+const DAYS=[
+{t:'Chegou, minha Clara!',e:'🌊',q:'Clara como a água do mar, mas o seu sorriso brilha mais.',i:[['Manhã','Chegada e descanso','🛬'],['Tarde','Praia|Aruana','🏖️'],['Noite','Hambúrguer|Maggs, Espaço Burguer, Mc ou BK','🍔']]},
+{t:'Dia de sushi',e:'🍣',q:'Clara, hoje o amor é do tamanho de um rodízio: não cabe em um prato só.',i:[['Manhã','Descanso','😴'],['Tarde','Passeio à beira-mar|Orla','🌅'],['Noite','Sushi|Yokan ou rodízio','🍣'],['Surpresa','Você vai ganhar uma surpresa! 🎁','🎁']]},
+{t:'Dia de energia boa',e:'🍇',q:'Clara, entre açaí e panelas, você é a minha receita favorita.',i:[['Manhã','Corrida','🏃‍♀️'],['Tarde','Academia','💪'],['Fim da tarde','Açaí','🍇'],['Noite','Noite de cozinha','👩‍🍳']]},
+{t:'Cinema e café',e:'🎬',q:'Clara, num cinema escuro é você quem ilumina a sala.',i:[['Manhã cedo','Corrida|Orla','🏃‍♀️'],['Manhã','Café da manhã|Deli Pães','☕'],['Tarde','Descanso','🛋️'],['Noite','Filme e compras|Shopping Riomar','🍿']]},
+{t:'Jantar especial',e:'🥩',q:'Clara, te levar pra jantar é o meu jeito de dizer que você merece o melhor.',i:[['Manhã','Passeio|Centro','🏛️'],['Tarde','Academia','💪'],['Noite','Jantar especial|Rancho do Cupim','🥩'],['Surpresa','Você vai ganhar uma surpresa! 🎁','🎁']]},
+{t:'Virada de ano',e:'🎆',q:'Clara, fechar o ano agradecendo por você e começar o próximo de mãos dadas.',i:[['Manhã','Corrida','🏃‍♀️'],['Tarde','Praia|Duna Beach','🏝️'],['Noite','Ano novo|Igreja','⛪']]},
+{t:'Ano novo, nós dois',e:'🥂',q:'Clara, primeiro dia do ano e o meu maior desejo já está realizado: você aqui.',i:[['Manhã','Academia (feriado)','💪'],['Tarde','Tarde de praia|Faraó na Praia','🌴'],['Noite','Sushi','🍣']]},
+{t:'Dia de passeio',e:'🛍️',q:'Clara, remar contra a maré? Com você, até a maré rema a favor.',i:[['Manhã','Corrida|Orla','🏃‍♀️'],['Tarde','Passeio|Orla','🛍️'],['Fim da tarde','Açaí','🍇']]},
+{t:'Dia de preguiça',e:'🏊‍♀️',q:'Clara, hoje é dia de mergulhar na preguiça e em você.',i:[['Manhã','Descanso','😴'],['Tarde','Piscina','🏊‍♀️'],['Noite','Noite de cozinha','👩‍🍳']]},
+{t:'O último dia',e:'🌙',q:'Clara, o último dia é só mais um motivo pra já planejar o próximo encontro.',i:[['Manhã','Corrida','🏃‍♀️'],['Tarde','SUP com os amigos','🏄‍♀️'],['Noite','Hambúrguer','🍔'],['Surpresa','Você vai ganhar uma surpresa! 🎁','🎁']]}
+];
+const WD=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const pad=n=>String(n).padStart(2,'0');
+const preview=location.hash==='#teste';
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+let opened={};
+try{opened=JSON.parse(localStorage.getItem('aju-opened')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('aju-opened',JSON.stringify(opened))}catch(e){}}
+function info(i){
+  const d=new Date(2026,11,26+i);
+  const diff=Math.round((d-today)/864e5);
+  return{d,diff,label:pad(d.getDate())+'/'+pad(d.getMonth()+1)+' · '+WD[d.getDay()]};
+}
+function hearts(btn){
+  const r=btn.getBoundingClientRect();
+  ['💖','💕','💗','💘','💞','💖'].forEach((h,k)=>{
+    const s=document.createElement('span');s.className='fly';s.textContent=h;
+    s.style.left=(r.left+r.width*(k+.5)/6-12)+'px';s.style.top=(r.top-6)+'px';
+    s.style.animationDelay=(k*.08)+'s';document.body.appendChild(s);
+    setTimeout(()=>s.remove(),2200);
+  });
+}
+function render(){
+  const list=document.getElementById('list');list.innerHTML='';
+  DAYS.forEach((D,i)=>{
+    const {diff,label}=info(i);
+    const locked=false;const rev=diff<=0||preview;
+    const isToday=diff===0;
+    const card=document.createElement('section');
+    card.className='card'+(isToday?' today':'')+(locked?' locked':'');
+    const title=locked?'Surpresa do dia '+(i+1):D.t;
+    card.innerHTML='<div class="top"><div class="badge">'+(locked?'🔒':D.e)+'</div><div><div class="dn">Dia '+(i+1)+(locked?'':' · '+title)+'</div><div class="dd">'+label+'</div></div></div>';
+    const body=document.createElement('div');body.className='reveal hidden';
+    body.innerHTML=D.i.filter(x=>rev||x[0]!=='Surpresa').map((x,k)=>{const p=x[1].split('|');const pl=p[1]?'<span class="pl'+(rev?'':' lk')+'">'+(rev?'📍 '+p[1]:'🔒 o lugar só aparece no dia')+'</span>':'';return '<div class="it" style="animation-delay:'+(k*.25+.3)+'s"><span class="e">'+x[2]+'</span><div><b>'+x[0]+'</b>'+p[0]+pl+'</div></div>'}).join('');
+    const btn=document.createElement('button');btn.className='btn';
+    if(locked){
+      btn.disabled=true;
+      btn.textContent=diff===1?'Abre amanhã 💌':'Abre em '+diff+' dias 💌';
+    }else{
+      const isOpen=!!opened[i];
+      btn.textContent=isToday?(isOpen?'Esconder 💌':'Descobrir o dia de hoje 💌'):(isOpen?'Esconder':(diff>0?'Espiar este dia 👀':'Rever este dia'));
+      if(isToday&&!isOpen)btn.classList.add('pulse');
+      if(!isToday)btn.classList.add('ghost');
+      if(isOpen)body.classList.remove('hidden');
+      btn.onclick=()=>{
+        const open=body.classList.contains('hidden');
+        if(open){
+          opened[i]=1;save();
+          body.querySelectorAll('.it').forEach(el=>{el.style.animation='none';el.offsetHeight;el.style.animation=''});
+          body.classList.remove('hidden');hearts(btn);
+          btn.classList.remove('pulse');btn.textContent=isToday?'Esconder 💌':'Esconder';
+        }else{
+          body.classList.add('hidden');btn.textContent=isToday?'Ver de novo 💌':(diff>0?'Espiar este dia 👀':'Rever este dia');
+        }
+      };
+    }
+    card.appendChild(btn);card.appendChild(body);list.appendChild(card);
+  });
+  if(info(9).diff<=0||preview){const f=document.createElement('section');f.className='card';f.innerHTML='<p class="quote">“Clara quer dizer luz. Foram 10 dias em Aracaju, mas você ilumina todos os outros também.”</p>';list.appendChild(f);}
+  document.getElementById('tiles').innerHTML='CLARA'.split('').map((c,i)=>'<span class="tile'+((info(i*2+1).diff<=0||preview)?' on':'')+'">'+c+'</span>').join('');
+  const st=document.getElementById('status');
+  const first=Math.round((new Date(2026,11,26)-today)/864e5);
+  if(first>1)st.textContent='Faltam '+first+' dias pra gente começar 💗';
+  else if(first===1)st.textContent='É amanhã! 💗';
+  else if(first<=0&&first>-10)st.textContent='Hoje é o dia '+(1-first)+' de 10 💗';
+  else st.textContent='Foram 10 dias lindos 💗';
+  if(preview)document.getElementById('note').textContent='Modo prévia ativo: os nomes dos lugares estão liberados em todos os dias.';
+}
+window.addEventListener('hashchange',()=>location.reload());
+render();
+</script>
+</body>
+</html>
