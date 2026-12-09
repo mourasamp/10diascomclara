@@ -189,7 +189,7 @@ a.btn{text-decoration:none;text-align:center}
 <main>
   <header>
     <h1>Clara, 10 dias com você <span class="beat">💕</span></h1>
-    <p class="sub">Seu nome quer dizer luz, e você vai iluminar Aracaju de 26/12 a 04/01. Você pode espiar os dias quando quiser.</p>
+    <p class="sub">Você pode espiar os dias quando quiser.</p>
     <div class="status" id="status"></div>
     <div class="tiles" id="tiles"></div>
     <p class="sub cap">A cada dois dias, uma letra do seu nome se acende. No último dia, Clara fica completa.</p>
@@ -206,20 +206,20 @@ a.btn{text-decoration:none;text-align:center}
   <div id="list"></div>
   <div id="mapa"></div>
   <div id="after"></div>
-  <p class="note" id="note">Feito com carinho, pra você. 🌷<br>Feito por: mourasamp</p>
+  <p class="note" id="note">Feito por: mourasamp</p>
 </main>
 <script>
 const DAYS=[
-{t:'Chegou, minha Clara!',e:'🌊',q:'Clara como a água do mar, mas o seu sorriso brilha mais.',i:[['Manhã','Chegada e descanso','🛬'],['Tarde','Praia','🏖️'],['Noite','Hambúrguer','🍔']]},
-{t:'Dia de sushi',e:'🍣',q:'Clara, hoje o amor é do tamanho de um rodízio: não cabe em um prato só.',i:[['Manhã','Descanso','😴'],['Tarde','Passeio à beira-mar','🌅'],['Noite','Sushi','🍣'],['Surpresa','Você vai ganhar uma surpresa! 🎁','🎁']]},
-{t:'Dia de energia boa',e:'🎉',q:'Clara, entre risadas e panelas, você é a minha receita favorita.',i:[['Manhã','Corrida','🏃‍♀️'],['Tarde','Academia','💪'],['Fim da tarde','Praia','🏖️'],['Noite','Noite de cozinha','👩‍🍳']]},
-{t:'Dia de café',e:'☕',q:'Clara, num cinema escuro é você quem ilumina a sala.',i:[['Manhã cedo','Corrida','🏃‍♀️'],['Manhã','Café da manhã','☕'],['Tarde','Açaí','🍇'],['Noite','Compras','🛍️']]},
-{t:'Jantar especial',e:'🥩',q:'Clara, te levar pra jantar é o meu jeito de dizer que você merece o melhor.',i:[['Manhã','Passeio','🏛️'],['Tarde','Academia','💪'],['Noite','Jantar especial','🥩'],['Surpresa','Você vai ganhar uma surpresa! 🎁','🎁']]},
-{t:'Virada de ano',e:'🎆',q:'Clara, fechar o ano agradecendo por você e começar o próximo de mãos dadas.',i:[['Manhã','Corrida','🏃‍♀️'],['Tarde','Uma tarde divertida','🎉'],['Noite','Ano novo','⛪']]},
-{t:'Ano novo, nós dois',e:'🥂',q:'Clara, primeiro dia do ano e o meu maior desejo já está realizado: você aqui.',i:[['Manhã','Academia (feriado)','💪'],['Tarde','Tarde de praia','🌴'],['Noite','Sushi','🍣']]},
-{t:'Dia de passeio',e:'🛍️',q:'Clara, remar contra a maré? Com você, até a maré rema a favor.',i:[['Manhã','Corrida','🏃‍♀️'],['Tarde','Passeio','🛍️'],['Fim da tarde','Açaí','🍇']]},
-{t:'Dia de preguiça',e:'🏊‍♀️',q:'Clara, hoje é dia de mergulhar na preguiça e em você.',i:[['Manhã','Descanso','😴'],['Tarde','Piscina','🏊‍♀️'],['Noite','Noite de cozinha','👩‍🍳']]},
-{t:'O último dia',e:'🌙',q:'Clara, o último dia é só mais um motivo pra já planejar o próximo encontro.',i:[['Manhã','Corrida','🏃‍♀️'],['Tarde','Passeio no rio','🏄‍♀️'],['Noite','Hambúrguer','🍔'],['Surpresa','Você vai ganhar uma surpresa! 🎁','🎁']]}
+{t:'Chegou, minha Clara!',e:'🌊',i:[['Manhã','Chegada e descanso','🛬'],['Tarde','Praia','🏖️'],['Noite','Hambúrguer','🍔']]},
+{t:'Dia de sushi',e:'🍣',i:[['Manhã','Descanso','😴'],['Tarde','Passeio à beira-mar','🌅'],['Noite','Sushi','🍣'],['Surpresa','Você vai ganhar uma surpresa! 🎁','🎁']]},
+{t:'Dia de energia boa',e:'🎉',i:[['Manhã','Corrida','🏃‍♀️'],['Tarde','Academia','💪'],['Fim da tarde','Praia','🏖️'],['Noite','Noite de cozinha','👩‍🍳']]},
+{t:'Dia de café',e:'☕',i:[['Manhã cedo','Corrida','🏃‍♀️'],['Manhã','Café da manhã','☕'],['Tarde','Açaí','🍇'],['Noite','Compras','🛍️']]},
+{t:'Jantar especial',e:'🥩',i:[['Manhã','Passeio','🏛️'],['Tarde','Academia','💪'],['Noite','Jantar especial','🥩'],['Surpresa','Você vai ganhar uma surpresa! 🎁','🎁']]},
+{t:'Virada de ano',e:'🎆',i:[['Manhã','Corrida','🏃‍♀️'],['Tarde','Uma tarde divertida','🎉'],['Noite','Ano novo','⛪']]},
+{t:'Ano novo, nós dois',e:'🥂',i:[['Manhã','Academia (feriado)','💪'],['Tarde','Tarde de praia','🌴'],['Noite','Sushi','🍣']]},
+{t:'Dia de passeio',e:'🛍️',i:[['Manhã','Corrida','🏃‍♀️'],['Tarde','Passeio','🛍️'],['Fim da tarde','Açaí','🍇']]},
+{t:'Dia de preguiça',e:'🏊‍♀️',i:[['Manhã','Descanso','😴'],['Tarde','Piscina','🏊‍♀️'],['Noite','Noite de cozinha','👩‍🍳']]},
+{t:'O último dia',e:'🌙',i:[['Manhã','Corrida','🏃‍♀️'],['Tarde','Passeio no rio','🏄‍♀️'],['Noite','Hambúrguer','🍔'],['Surpresa','Você vai ganhar uma surpresa! 🎁','🎁']]}
 ];
 const DAYPICKS=[
 ['🛬 A chegada e o descanso','🏖️ A praia da tarde','🍔 O hambúrguer da noite','💕 Tudo junto!'],
@@ -332,7 +332,6 @@ function render(){
     }
     card.appendChild(btn);card.appendChild(body);list.appendChild(card);
   });
-  if(info(9).diff<=0||preview){const f=document.createElement('section');f.className='card';f.style.setProperty('--wm','url(assets/fundo-10.jpg)');f.innerHTML='<p class="quote">“Clara quer dizer luz. Foram 10 dias em Aracaju, mas você ilumina todos os outros também.”</p>';list.appendChild(f);}
   document.getElementById('tiles').innerHTML='CLARA'.split('').map((c,i)=>'<span class="tile'+((info(i*2+1).diff<=0||preview)?' on':'')+'">'+c+'</span>').join('');
   const st=document.getElementById('status');
   const first=Math.round((new Date(2026,11,26)-today)/864e5);
@@ -372,11 +371,6 @@ function renderAfter(){
       row.innerHTML='<div class="st">Dia '+(i+1)+' · '+D.t+'</div><div class="sd">'+label+'</div>'+(picks[i]?'<div class="sa">'+esc(picks[i])+'</div>':'<div class="sa none">Ainda sem resposta 💭</div>');
       sc.appendChild(row);
     });
-    if(DAYS.every((D,i)=>picks[i])){
-      const done=document.createElement('div');done.className='quizdone';
-      done.innerHTML='<p class="quote" style="margin:0">Clara, obrigado por esses 10 dias. Cada resposta sua vira lembrança — e a minha favorita é simples: foi tudo com você. Que venham os próximos capítulos da nossa história. 💕</p>';
-      sc.appendChild(done);
-    }
   }
   wrap.appendChild(sc);
   const diaryOpen=info(9).diff<0||preview;
