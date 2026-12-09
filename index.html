@@ -134,7 +134,23 @@ a.btn{text-decoration:none;text-align:center}
 .lbnav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:1.5rem;cursor:pointer;line-height:1}
 .lbprev{left:10px}.lbnext{right:10px}
 .lbcount{position:absolute;left:0;right:0;bottom:max(env(safe-area-inset-bottom,0px),16px);text-align:center;color:#fff;font-weight:700;font-size:.95rem}
-@media (prefers-reduced-motion:reduce){.beat,.btn.pulse{animation:none}.it{animation-duration:.01s}.fly{display:none}.opt:active{transform:none}}
+.tmap{position:relative;margin-top:12px;border-radius:16px;overflow:hidden;aspect-ratio:400/340;border:3px solid #8a5a2b;
+  background:linear-gradient(90deg,#f7d774 0 25%,#f2cb5e 25% 50%,#f7d774 50% 75%,#f2cb5e 75% 100%);
+  box-shadow:inset 0 0 44px rgba(138,90,43,.28)}
+.tmap svg.way{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mpt{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:3px solid #8a5a2b;background:#fff8e6;color:#8a5a2b;
+  font:700 1.05rem 'Nunito',system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;box-shadow:0 3px 8px rgba(90,50,10,.35);transition:transform .15s;padding:0}
+.mpt:active{transform:scale(.92)}
+.mpt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mpt.done{background:var(--acc);border-color:#fff;color:#fff}
+.mpt.today{background:var(--acc);border-color:#fff;color:#fff;animation:pulse 1.8s ease-in-out infinite}
+.mpt.sel{outline:3px solid var(--acc);outline-offset:2px}
+.mpt.fin{width:48px;height:48px;margin:-24px 0 0 -24px;background:#d92b4f;border-color:#fff;color:#fff;font-size:1.2rem}
+.mx{position:absolute;color:#b3202f;font-weight:900;font-size:1.7rem;line-height:1;transform:translate(-32px,10px);pointer-events:none;font-family:'Nunito',sans-serif}
+.mflag{position:absolute;font-size:1.5rem;line-height:1;transform:translate(10px,-40px);pointer-events:none}
+.mpanel{margin-top:14px}
+.mhint{text-align:center;color:var(--mute);font-size:.95rem;margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){.beat,.btn.pulse,.mpt.today{animation:none}.it{animation-duration:.01s}.fly{display:none}.opt:active{transform:none}}
 </style>
 </head>
 <body>
@@ -157,17 +173,7 @@ a.btn{text-decoration:none;text-align:center}
     </div>
   </section>
   <div id="list"></div>
-  <section class="card" aria-label="Playlist do casal">
-    <h2 class="sec">Nossa playlist 🎵</h2>
-    <p class="secsub">As músicas pra embalar esses 10 dias — na praia, no carro e dançando na sala.</p>
-    <div class="tracks">
-      <div class="track"><span class="e">🎶</span>As nossas músicas favoritas</div>
-      <div class="track"><span class="e">💗</span>Aquela que lembra a gente</div>
-      <div class="track"><span class="e">🌅</span>Pra ouvir vendo o pôr do sol</div>
-    </div>
-    <!-- PLAYLIST: troque o link abaixo pelo link da playlist de vocês no Spotify. -->
-    <a class="btn" href="https://open.spotify.com" target="_blank" rel="noopener">Ouvir no Spotify 🎧</a>
-  </section>
+  <div id="mapa"></div>
   <div id="after"></div>
   <p class="note" id="note">Feito com carinho, pra você. 🌷<br>Feito por: mourasamp</p>
 </main>
@@ -337,8 +343,72 @@ function renderAfter(){
     dc.appendChild(grid);wrap.appendChild(dc);
   }
 }
+const MPTS=[[48,265],[120,210],[72,136],[152,95],[220,143],[192,224],[264,265],[312,187],[280,102],[344,54]];
+let mapSel=-1;
+function smoothPath(p){
+  let d='M '+p[0][0]+' '+p[0][1];
+  for(let i=0;i<p.length-1;i++){
+    const p0=p[Math.max(0,i-1)],p1=p[i],p2=p[i+1],p3=p[Math.min(p.length-1,i+2)];
+    const c1x=p1[0]+(p2[0]-p0[0])/6,c1y=p1[1]+(p2[1]-p0[1])/6;
+    const c2x=p2[0]-(p3[0]-p1[0])/6,c2y=p2[1]-(p3[1]-p1[1])/6;
+    d+=' C '+c1x.toFixed(1)+' '+c1y.toFixed(1)+', '+c2x.toFixed(1)+' '+c2y.toFixed(1)+', '+p2[0]+' '+p2[1];
+  }
+  return d;
+}
+function updateMapPanel(){
+  const panel=document.getElementById('mpanel');if(!panel)return;
+  document.querySelectorAll('.mpt').forEach((b,k)=>b.classList.toggle('sel',k===mapSel));
+  if(mapSel<0){panel.innerHTML='<p class="mhint">Toca em um ponto do mapa pra abrir o dia. 👆</p>';return;}
+  const D=DAYS[mapSel];const {label}=info(mapSel);
+  panel.innerHTML='<div class="dphoto"><div><div class="big">📸</div>Foto deste dia — ela entra aqui durante a viagem 💗</div></div>'
+    +'<div class="dn">Dia '+(mapSel+1)+' · '+D.t+'</div><div class="dd">'+label+'</div>'
+    +(mapSel===9?'<p style="margin:6px 0 0">🏁 Você chegou ao X final: o tesouro é tudo o que a gente viveu nesses 10 dias. 💗</p>':'');
+}
+function renderMap(){
+  const wrap=document.getElementById('mapa');wrap.innerHTML='';
+  const card=document.createElement('section');card.className='card';card.setAttribute('aria-label','Mapa do tesouro');
+  const open=info(0).diff<=0||preview;
+  if(!open){
+    card.innerHTML='<h2 class="sec">Mapa do tesouro 🗺️</h2><div class="teaser"><div class="big">🔒</div><p>O mapa aparece no primeiro dia 💗</p></div>';
+    wrap.appendChild(card);return;
+  }
+  card.innerHTML='<h2 class="sec">Mapa do tesouro 🗺️</h2><p class="secsub">Dez pontos, dez dias: segue o caminho tracejado até o X final. Toca em um ponto pra abrir o dia. 💗</p>';
+  const map=document.createElement('div');map.className='tmap';
+  const deco='<polygon points="150,60 196,14 226,46 254,10 294,60" fill="#93b8dc" opacity=".75"/>'
+    +'<polygon points="30,196 40,172 50,196" fill="#3e9e4f"/><polygon points="44,208 52,190 60,208" fill="#3e9e4f"/>'
+    +'<polygon points="322,262 332,238 342,262" fill="#3e9e4f"/><polygon points="110,318 118,300 126,318" fill="#3e9e4f"/>'
+    +'<path d="M 292 296 q7-9 14 0 q7 9 14 0" fill="none" stroke="#5b9bd5" stroke-width="3" stroke-linecap="round"/>'
+    +'<path d="M 306 312 q7-9 14 0 q7 9 14 0" fill="none" stroke="#5b9bd5" stroke-width="3" stroke-linecap="round"/>'
+    +'<g><circle cx="34" cy="36" r="17" fill="#fff8e6" stroke="#8a5a2b" stroke-width="2.5"/>'
+    +'<polygon points="34,23 38,36 34,33 30,36" fill="#d92b4f"/><polygon points="34,49 30,36 34,39 38,36" fill="#5b9bd5"/>'
+    +'<text x="34" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a2b" font-family="Nunito,sans-serif">N</text></g>';
+  map.innerHTML='<svg class="way" viewBox="0 0 400 340" preserveAspectRatio="none" aria-hidden="true">'+deco
+    +'<path d="'+smoothPath(MPTS)+'" fill="none" stroke="#7a4a21" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="9 8"/></svg>';
+  MPTS.forEach((p,i)=>{
+    const {diff}=info(i);
+    const b=document.createElement('button');b.type='button';
+    b.className='mpt'+(i===9?' fin':'')+(diff<0?' done':'')+(diff===0?' today':'');
+    b.style.left=(p[0]/4)+'%';b.style.top=(p[1]/3.4)+'%';
+    b.textContent=i+1;b.setAttribute('aria-label','Abrir o Dia '+(i+1));
+    b.onclick=()=>{mapSel=i;updateMapPanel();};
+    map.appendChild(b);
+    if(i===9){
+      const x=document.createElement('span');x.className='mx';x.textContent='✕';
+      x.style.left=(p[0]/4)+'%';x.style.top=(p[1]/3.4)+'%';map.appendChild(x);
+      const f=document.createElement('span');f.className='mflag';f.textContent='🚩';
+      f.style.left=(p[0]/4)+'%';f.style.top=(p[1]/3.4)+'%';map.appendChild(f);
+    }
+  });
+  card.appendChild(map);
+  const panel=document.createElement('div');panel.className='mpanel';panel.id='mpanel';card.appendChild(panel);
+  wrap.appendChild(card);
+  const tIdx=DAYS.findIndex((D,i)=>info(i).diff===0);
+  mapSel=tIdx>=0?tIdx:0;
+  updateMapPanel();
+}
 window.addEventListener('hashchange',()=>location.reload());
 render();
+renderMap();
 renderAfter();
 tickCountdown();
 setInterval(tickCountdown,1000);
