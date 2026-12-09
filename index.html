@@ -146,6 +146,11 @@ a.btn{text-decoration:none;text-align:center}
 .mpt.today{background:var(--acc);border-color:#fff;color:#fff;animation:pulse 1.8s ease-in-out infinite}
 .mpt.sel{outline:3px solid var(--acc);outline-offset:2px}
 .mpt.fin{width:48px;height:48px;margin:-24px 0 0 -24px;background:#d92b4f;border-color:#fff;color:#fff;font-size:1.2rem}
+.mth{position:absolute;left:50%;bottom:calc(100% - 10px);transform:translateX(-50%);width:34px;height:34px;border-radius:50%;
+  border:2.5px solid #fff;background:#ffe3ea;display:grid;place-items:center;font-size:.95rem;line-height:1;
+  box-shadow:0 3px 8px rgba(90,50,10,.35);overflow:hidden;pointer-events:none}
+.mth img{width:100%;height:100%;object-fit:cover;display:block}
+.mpt.fin .mth{width:38px;height:38px;font-size:1.05rem}
 .mx{position:absolute;color:#b3202f;font-weight:900;font-size:1.7rem;line-height:1;transform:translate(-32px,10px);pointer-events:none;font-family:'Nunito',sans-serif}
 .mflag{position:absolute;font-size:1.5rem;line-height:1;transform:translate(10px,-40px);pointer-events:none}
 .mpanel{margin-top:14px}
@@ -195,6 +200,7 @@ const QUIZ=[
 {q:'Qual foi o seu momento favorito?',o:['🌅 Ver o pôr do sol','🎆 A virada do ano','👩‍🍳 Cozinhar juntos','🏊‍♀️ O dia de preguiça']},
 {q:'O que você levaria desses 10 dias pra sempre?',o:['💖 As nossas risadas','📸 As fotos que tiramos','🤗 Os abraços apertados','✨ Tudo, tudinho!']}
 ];
+const DPHOTOS=[null,null,null,null,null,null,null,null,null,null];
 const WD=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
 const pad=n=>String(n).padStart(2,'0');
 const preview=location.hash==='#teste';
@@ -337,7 +343,7 @@ function renderAfter(){
     DAYS.forEach((D,i)=>{
       const {label}=info(i);
       const e=document.createElement('div');e.className='dit';
-      e.innerHTML='<div class="dphoto"><div><div class="big">📸</div>Foto deste dia — ela entra aqui durante a viagem 💗</div></div><div class="dn">Dia '+(i+1)+' · '+D.t+'</div><div class="dd">'+label+'</div><p>O que fizemos: espaço pra guardar a lembrança deste dia. 💗</p>'+(favs[i]?'<p class="dfav">💗 <b>O que você mais gostou:</b> '+esc(favs[i])+'</p>':'');
+      e.innerHTML=(DPHOTOS[i]?'<img class="dimg" src="'+DPHOTOS[i]+'" alt="Foto do Dia '+(i+1)+'">':'<div class="dphoto"><div><div class="big">📸</div>Foto deste dia — ela entra aqui durante a viagem 💗</div></div>')+'<div class="dn">Dia '+(i+1)+' · '+D.t+'</div><div class="dd">'+label+'</div><p>O que fizemos: espaço pra guardar a lembrança deste dia. 💗</p>'+(favs[i]?'<p class="dfav">💗 <b>O que você mais gostou:</b> '+esc(favs[i])+'</p>':'');
       grid.appendChild(e);
     });
     dc.appendChild(grid);wrap.appendChild(dc);
@@ -360,9 +366,7 @@ function updateMapPanel(){
   document.querySelectorAll('.mpt').forEach((b,k)=>b.classList.toggle('sel',k===mapSel));
   if(mapSel<0){panel.innerHTML='<p class="mhint">Toca em um ponto do mapa pra abrir o dia. 👆</p>';return;}
   const D=DAYS[mapSel];const {label}=info(mapSel);
-  panel.innerHTML='<div class="dphoto"><div><div class="big">📸</div>Foto deste dia — ela entra aqui durante a viagem 💗</div></div>'
-    +'<div class="dn">Dia '+(mapSel+1)+' · '+D.t+'</div><div class="dd">'+label+'</div>'
-    +(mapSel===9?'<p style="margin:6px 0 0">🏁 Você chegou ao X final: o tesouro é tudo o que a gente viveu nesses 10 dias. 💗</p>':'');
+  panel.innerHTML='<div class="dn">Dia '+(mapSel+1)+' · '+D.t+'</div><div class="dd">'+label+'</div>';
 }
 function renderMap(){
   const wrap=document.getElementById('mapa');wrap.innerHTML='';
@@ -390,6 +394,10 @@ function renderMap(){
     b.className='mpt'+(i===9?' fin':'')+(diff<0?' done':'')+(diff===0?' today':'');
     b.style.left=(p[0]/4)+'%';b.style.top=(p[1]/3.4)+'%';
     b.textContent=i+1;b.setAttribute('aria-label','Abrir o Dia '+(i+1));
+    const th=document.createElement('span');th.className='mth';th.setAttribute('aria-hidden','true');
+    if(DPHOTOS[i]){const im=document.createElement('img');im.src=DPHOTOS[i];im.alt='';th.appendChild(im);}
+    else{th.textContent='💗';}
+    b.appendChild(th);
     b.onclick=()=>{mapSel=i;updateMapPanel();};
     map.appendChild(b);
     if(i===9){
