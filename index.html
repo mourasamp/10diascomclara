@@ -37,10 +37,14 @@
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:var(--ink);
+body{margin:0;min-height:100vh;position:relative;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:var(--ink);
   font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-main{max-width:560px;margin:0 auto;padding:28px 18px 60px}
+.bgphotos{position:absolute;inset:0;overflow:visible;z-index:0;pointer-events:none}
+.bgphotos img{position:absolute;height:auto;max-width:32vw;border-radius:18px;opacity:.2;box-shadow:0 8px 26px rgba(74,31,51,.18)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bgphotos img{opacity:.14}}
+:root[data-theme="dark"] .bgphotos img{opacity:.14}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:28px 18px 60px}
 header{text-align:center;padding:10px 0 22px}
 h1{font-family:'Caveat','Brush Script MT',cursive;font-size:3.1rem;line-height:1;margin:0 0 8px;color:var(--acc);font-weight:700}
 .sub{margin:0;color:var(--mute);font-size:1rem}
@@ -51,7 +55,11 @@ h1{font-family:'Caveat','Brush Script MT',cursive;font-size:3.1rem;line-height:1
 .tile{flex:1;max-width:64px;aspect-ratio:1;display:grid;place-items:center;border-radius:14px;font-family:'Caveat','Brush Script MT',cursive;font-size:2.2rem;font-weight:700;background:var(--lock);color:var(--mute);opacity:.7;transition:all .6s}
 .tile.on{background:var(--acc);color:var(--on-acc);opacity:1;box-shadow:0 0 14px var(--acc2)}
 .cap{font-size:.88rem;margin-top:10px}
-.card{background:var(--card);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:var(--shadow);border:2px solid transparent}
+.card{background:var(--card);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:var(--shadow);border:2px solid transparent;position:relative;overflow:hidden;isolation:isolate}
+.card::before,.dit::before{content:"";position:absolute;inset:0;background-image:var(--wm,url(assets/fundo-1.jpg));background-size:cover;background-position:center 38%;opacity:.09;pointer-events:none;z-index:0}
+.card>*,.dit>*{position:relative;z-index:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card::before,:root:not([data-theme="light"]) .dit::before{opacity:.07}}
+:root[data-theme="dark"] .card::before,:root[data-theme="dark"] .dit::before{opacity:.07}
 .card.today{border-color:var(--acc)}
 .card.locked{background:var(--lock);box-shadow:none}
 .top{display:flex;align-items:center;gap:14px}
@@ -109,7 +117,7 @@ a.btn{text-decoration:none;text-align:center}
 .srow .sa{margin-top:2px;font-weight:600}
 .srow .sa.none{color:var(--mute);font-weight:400}
 .diary{display:grid;gap:12px;margin-top:12px}
-.dit{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.dit{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow);position:relative;overflow:hidden;isolation:isolate}
 .dphoto{border:2px dashed var(--acc2);background:var(--soft);border-radius:14px;min-height:110px;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:.9rem;padding:14px;margin-bottom:10px}
 .dphoto .big{font-size:1.9rem;line-height:1}
 .dit .dn{font-size:1.4rem}
@@ -131,6 +139,7 @@ a.btn{text-decoration:none;text-align:center}
 .gitem:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
 .gitem img{width:100%;height:auto;object-fit:contain;display:block;border-radius:18px}
 @media(min-width:480px){.gitem{flex-basis:46%}}
+@media(max-width:640px){.bgphotos img{width:30vw !important}}
 .galhint{font-size:.85rem;color:var(--mute);margin:2px 0 0;text-align:center}
 .dimg{width:100%;height:auto;border-radius:14px;display:block;margin-bottom:10px;object-fit:contain;cursor:pointer}
 .lb{position:fixed;inset:0;background:rgba(20,5,12,.94);display:none;place-items:center;z-index:50;padding:18px;padding-bottom:max(env(safe-area-inset-bottom,0px),18px)}
@@ -165,6 +174,18 @@ a.btn{text-decoration:none;text-align:center}
 </style>
 </head>
 <body>
+<div class="bgphotos" aria-hidden="true">
+  <img src="assets/fundo-1.jpg" alt="" style="top:1.5%;left:10%;width:250px;transform:rotate(-3deg)">
+  <img src="assets/fundo-2.jpg" alt="" style="top:9%;right:10%;width:270px;transform:rotate(3deg)">
+  <img src="assets/fundo-3.jpg" alt="" style="top:18%;left:10%;width:260px;transform:rotate(2deg)">
+  <img src="assets/fundo-4.jpg" alt="" style="top:27%;right:10%;width:250px;transform:rotate(-3deg)">
+  <img src="assets/fundo-5.jpg" alt="" style="top:36%;left:10%;width:210px;transform:rotate(-3deg)">
+  <img src="assets/fundo-6.jpg" alt="" style="top:47%;right:10%;width:300px;transform:rotate(2deg)">
+  <img src="assets/fundo-7.jpg" alt="" style="top:56%;left:10%;width:260px;transform:rotate(3deg)">
+  <img src="assets/fundo-8.jpg" alt="" style="top:66%;right:10%;width:270px;transform:rotate(-2deg)">
+  <img src="assets/fundo-9.jpg" alt="" style="top:76%;left:10%;width:290px;transform:rotate(-2deg)">
+  <img src="assets/fundo-10.jpg" alt="" style="top:86%;right:10%;width:250px;transform:rotate(3deg)">
+</div>
 <main>
   <header>
     <h1>Clara, 10 dias com você <span class="beat">💕</span></h1>
@@ -173,8 +194,7 @@ a.btn{text-decoration:none;text-align:center}
     <div class="tiles" id="tiles"></div>
     <p class="sub cap">A cada dois dias, uma letra do seu nome se acende. No último dia, Clara fica completa.</p>
   </header>
-  <section class="card" aria-label="Contagem regressiva">
-    <img class="heroimg" src="assets/nos-dois.jpg" alt="Foto de Guilherme e Clara juntos, ele beijando a bochecha dela">
+  <section class="card" aria-label="Contagem regressiva" style="--wm:url(assets/fundo-2.jpg)">
     <p class="cdmsg" id="cdmsg">Contando os dias pra te ver… 💗</p>
     <div class="count" id="count">
       <div class="cbox"><b id="cd-d">–</b><span>dias</span></div>
@@ -249,7 +269,7 @@ function render(){
     const locked=false;const rev=diff<=0||preview;
     const isToday=diff===0;
     const card=document.createElement('section');
-    card.className='card'+(isToday?' today':'')+(locked?' locked':'');
+    card.className='card'+(isToday?' today':'')+(locked?' locked':'');card.style.setProperty('--wm','url(assets/fundo-'+(i+1)+'.jpg)');
     const title=locked?'Surpresa do dia '+(i+1):D.t;
     card.innerHTML='<div class="top"><div class="badge">'+(locked?'🔒':D.e)+'</div><div><div class="dn">Dia '+(i+1)+(locked?'':' · '+title)+'</div><div class="dd">'+label+'</div></div></div>';
     const body=document.createElement('div');body.className='reveal hidden';
@@ -312,7 +332,7 @@ function render(){
     }
     card.appendChild(btn);card.appendChild(body);list.appendChild(card);
   });
-  if(info(9).diff<=0||preview){const f=document.createElement('section');f.className='card';f.innerHTML='<p class="quote">“Clara quer dizer luz. Foram 10 dias em Aracaju, mas você ilumina todos os outros também.”</p>';list.appendChild(f);}
+  if(info(9).diff<=0||preview){const f=document.createElement('section');f.className='card';f.style.setProperty('--wm','url(assets/fundo-10.jpg)');f.innerHTML='<p class="quote">“Clara quer dizer luz. Foram 10 dias em Aracaju, mas você ilumina todos os outros também.”</p>';list.appendChild(f);}
   document.getElementById('tiles').innerHTML='CLARA'.split('').map((c,i)=>'<span class="tile'+((info(i*2+1).diff<=0||preview)?' on':'')+'">'+c+'</span>').join('');
   const st=document.getElementById('status');
   const first=Math.round((new Date(2026,11,26)-today)/864e5);
@@ -341,7 +361,7 @@ function tickCountdown(){
 function renderAfter(){
   const wrap=document.getElementById('after');wrap.innerHTML='';
   const sumOpen=info(9).diff<0||preview;
-  const sc=document.createElement('section');sc.className='card';sc.setAttribute('aria-label','Resumo das respostas');
+  const sc=document.createElement('section');sc.className='card';sc.style.setProperty('--wm','url(assets/fundo-6.jpg)');sc.setAttribute('aria-label','Resumo das respostas');
   if(!sumOpen){
     sc.innerHTML='<h2 class="sec">Suas respostas 💭</h2><div class="teaser"><div class="big">🔒</div><p>A cada dia, você escolhe o que mais gostou. Depois do Dia 10, o resumo com as suas respostas de cada dia aparece aqui. 💗</p></div>';
   }else{
@@ -361,16 +381,16 @@ function renderAfter(){
   wrap.appendChild(sc);
   const diaryOpen=info(9).diff<0||preview;
   if(!diaryOpen){
-    const tc=document.createElement('section');tc.className='card';tc.setAttribute('aria-label','Diário da viagem');
+    const tc=document.createElement('section');tc.className='card';tc.style.setProperty('--wm','url(assets/fundo-8.jpg)');tc.setAttribute('aria-label','Diário da viagem');
     tc.innerHTML='<h2 class="sec">Nosso diário 📔</h2><div class="teaser"><div class="big">🔒</div><p>Depois da viagem, este espaço guarda uma foto e a lembrança de cada dia. Ele abre depois do Dia 10. 💗</p></div>';
     wrap.appendChild(tc);
   }else{
-    const dc=document.createElement('section');dc.className='card';dc.setAttribute('aria-label','Diário da viagem');
+    const dc=document.createElement('section');dc.className='card';dc.style.setProperty('--wm','url(assets/fundo-7.jpg)');dc.setAttribute('aria-label','Diário da viagem');
     dc.innerHTML='<h2 class="sec">Nosso diário 📔</h2><p class="secsub">Uma foto e uma lembrança de cada dia, pra reviver tudo quando bater a saudade.</p>';
     const grid=document.createElement('div');grid.className='diary';
     DAYS.forEach((D,i)=>{
       const {label}=info(i);
-      const e=document.createElement('div');e.className='dit';
+      const e=document.createElement('div');e.className='dit';e.style.setProperty('--wm','url(assets/fundo-'+(((i+3)%10)+1)+'.jpg)');
       e.innerHTML=(DPHOTOS[i]?'<img class="dimg" src="'+DPHOTOS[i]+'" alt="Foto do Dia '+(i+1)+'">':'<div class="dphoto"><div><div class="big">📸</div>Foto deste dia — ela entra aqui durante a viagem 💗</div></div>')+'<div class="dn">Dia '+(i+1)+' · '+D.t+'</div><div class="dd">'+label+'</div><p>O que fizemos: espaço pra guardar a lembrança deste dia. 💗</p>'+(favs[i]?'<p class="dfav">💗 <b>O que você mais gostou:</b> '+esc(favs[i])+'</p>':'');
       grid.appendChild(e);
     });
@@ -398,7 +418,7 @@ function updateMapPanel(){
 }
 function renderMap(){
   const wrap=document.getElementById('mapa');wrap.innerHTML='';
-  const card=document.createElement('section');card.className='card';card.setAttribute('aria-label','Mapa do tesouro');
+  const card=document.createElement('section');card.className='card';card.style.setProperty('--wm','url(assets/fundo-5.jpg)');card.setAttribute('aria-label','Mapa do tesouro');
   const open=info(0).diff<=0||preview;
   if(!open){
     card.innerHTML='<h2 class="sec">Mapa do tesouro 🗺️</h2><div class="teaser"><div class="big">🔒</div><p>O mapa aparece no primeiro dia 💗</p></div>';
