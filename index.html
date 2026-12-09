@@ -276,6 +276,17 @@ function render(){
       setTimeout(()=>{fnote.textContent=''},2600);
     };
     body.appendChild(fav);
+    }else if(preview){
+    const fav=document.createElement('div');fav.className='fav';
+    const flab=document.createElement('label');flab.textContent='O que você mais gostou hoje? 💗';fav.appendChild(flab);
+    const opts=document.createElement('div');opts.className='opts';
+    DAYPICKS[i].forEach(o=>{
+      const b=document.createElement('button');b.type='button';b.className='opt'+(picks[i]===o?' sel':'');b.textContent=o;
+      b.onclick=()=>{opts.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));};
+      opts.appendChild(b);
+    });
+    fav.appendChild(opts);
+    body.appendChild(fav);
     }
     const btn=document.createElement('button');btn.className='btn';
     if(locked){
