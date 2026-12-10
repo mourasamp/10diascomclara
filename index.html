@@ -7,7 +7,14 @@
 <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="assets/manifest.webmanifest">
-<meta name="theme-color" content="#e0457b">
+<meta name="theme-color" id="themeColor" content="#e0457b">
+<script>
+/* Tema dia/noite: aplica antes de desenhar a página pra não piscar.
+   Escolha salva no navegador vence; sem escolha, noite (18h–6h) = escuro. */
+(function(){var t=null;try{t=localStorage.getItem('aju-theme');}catch(e){}
+if(t!=='dark'&&t!=='light'){var h=new Date().getHours();t=(h>=18||h<6)?'dark':'light';}
+document.documentElement.setAttribute('data-theme',t);})();
+</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -16,33 +23,37 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg1:#fff0f3;--bg2:#ffd9e3;--card:#ffffff;--ink:#4a1f33;--mute:#9a6a7d;
+  background:#ffffff;
+  --bg1:#ffffff;--bg2:#ffffff;--card:#ffffff;--ink:#4a1f33;--mute:#8a5570;
   --acc:#e0457b;--acc2:#ff8fab;--soft:#ffe3ea;--lock:#f3dfe5;--on-acc:#ffffff;
   --shadow:0 6px 22px rgba(224,69,123,.16);
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --bg1:#2b1322;--bg2:#3d1a2f;--card:#4a2038;--ink:#ffe8ef;--mute:#d6a3b8;
-    --acc:#ff7aa2;--acc2:#e0457b;--soft:#5a2a44;--lock:#3a1a2c;--on-acc:#2b1322;
-    --shadow:0 6px 22px rgba(0,0,0,.35);
-  }
-}
+/* O tema vem SÓ do atributo data-theme (o script decide pelo horário ou pela
+   escolha salva). Nada de @media prefers-color-scheme aqui: com o aparelho em
+   modo escuro, a regra da media query disputava com o modo dia e o fundo da
+   página ficava preto mesmo com os cartões claros. */
 :root[data-theme="dark"]{
-  color-scheme:dark;
+  color-scheme:dark;background:#2b1322;
   --bg1:#2b1322;--bg2:#3d1a2f;--card:#4a2038;--ink:#ffe8ef;--mute:#d6a3b8;
   --acc:#ff7aa2;--acc2:#e0457b;--soft:#5a2a44;--lock:#3a1a2c;--on-acc:#2b1322;
   --shadow:0 6px 22px rgba(0,0,0,.35);
 }
+/* Modo dia explícito: com data-theme="light" o fundo é branco sempre,
+   mesmo com o aparelho em modo escuro (prefers-color-scheme:dark). */
+:root[data-theme="light"]{
+  color-scheme:light;background:#ffffff;
+  --bg1:#ffffff;--bg2:#ffffff;--card:#ffffff;--ink:#4a1f33;--mute:#8a5570;
+  --acc:#e0457b;--acc2:#ff8fab;--soft:#ffe3ea;--lock:#f3dfe5;--on-acc:#ffffff;
+  --shadow:0 6px 22px rgba(224,69,123,.16);
+}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;position:relative;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:var(--ink);
+body{margin:0;min-height:100vh;position:relative;background-color:var(--bg1);background-image:linear-gradient(180deg,var(--bg1),var(--bg2));color:var(--ink);
   font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .bgphotos{position:absolute;inset:0;overflow:visible;z-index:0;pointer-events:none}
 .bgphotos img{position:absolute;height:auto;max-width:32vw;border-radius:18px;opacity:.2;box-shadow:0 8px 26px rgba(74,31,51,.18)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bgphotos img{opacity:.14}}
 :root[data-theme="dark"] .bgphotos img{opacity:.14}
 main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:28px 18px 60px}
 header{text-align:center;padding:10px 0 22px}
@@ -58,7 +69,6 @@ h1{font-family:'Caveat','Brush Script MT',cursive;font-size:3.1rem;line-height:1
 .card{background:var(--card);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:var(--shadow);border:2px solid transparent;position:relative;overflow:hidden;isolation:isolate}
 .card::before,.dit::before{content:"";position:absolute;inset:0;background-image:var(--wm,url(assets/fundo-1.jpg));background-size:cover;background-position:center 38%;opacity:.09;pointer-events:none;z-index:0}
 .card>*,.dit>*{position:relative;z-index:1}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card::before,:root:not([data-theme="light"]) .dit::before{opacity:.07}}
 :root[data-theme="dark"] .card::before,:root[data-theme="dark"] .dit::before{opacity:.07}
 .card.today{border-color:var(--acc)}
 .card.locked{background:var(--lock);box-shadow:none}
@@ -170,7 +180,25 @@ a.btn{text-decoration:none;text-align:center}
 .mflag{position:absolute;font-size:1.5rem;line-height:1;transform:translate(10px,-40px);pointer-events:none}
 .mpanel{margin-top:14px}
 .mhint{text-align:center;color:var(--mute);font-size:.95rem;margin:6px 0 0}
-@media (prefers-reduced-motion:reduce){.beat,.btn.pulse,.mpt.today{animation:none}.it{animation-duration:.01s}.fly{display:none}.opt:active{transform:none}}
+.musicbtn{position:fixed;right:16px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px);z-index:60;
+  display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border:0;border-radius:999px;cursor:pointer;
+  background:var(--acc);color:var(--on-acc);font:700 .98rem 'Nunito',system-ui,sans-serif;box-shadow:0 8px 24px rgba(74,31,51,.35);
+  transition:transform .15s,background .2s}
+.musicbtn:active{transform:scale(.96)}
+.musicbtn:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
+.musicbtn .mdot{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.55;flex:none}
+.musicbtn.on{background:var(--card);color:var(--acc)}
+.musicbtn.on .mdot{opacity:1;animation:mpulse 1.4s ease-in-out infinite}
+@keyframes mpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+.themebtn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;z-index:60;
+  display:inline-flex;align-items:center;gap:7px;padding:11px 16px;border:0;border-radius:999px;cursor:pointer;
+  background:var(--card);color:var(--ink);font:700 .92rem 'Nunito',system-ui,sans-serif;box-shadow:0 8px 24px rgba(74,31,51,.3);
+  transition:transform .15s}
+.themebtn:active{transform:scale(.96)}
+.themebtn:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
+.spwrap{position:fixed;left:0;bottom:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;z-index:-1;line-height:0}
+.spwrap iframe{display:block;width:1px;height:1px;border:0}
+@media (prefers-reduced-motion:reduce){.beat,.btn.pulse,.mpt.today,.musicbtn.on .mdot{animation:none}.it{animation-duration:.01s}.fly{display:none}.opt:active{transform:none}}
 </style>
 </head>
 <body>
@@ -208,6 +236,9 @@ a.btn{text-decoration:none;text-align:center}
   <div id="after"></div>
   <p class="note" id="note">Feito por: mourasamp</p>
 </main>
+<button type="button" class="themebtn" id="themeBtn" aria-pressed="false" aria-label="Trocar entre modo dia e modo noite"><span id="themeLbl">Modo dia ☀️</span></button>
+<div class="spwrap" id="spWrap"><div id="spEmbed"></div></div>
+<button type="button" class="musicbtn on" id="musicBtn" aria-pressed="true" aria-label="Desligar música de fundo"><span class="mdot" aria-hidden="true"></span><span id="musicLbl">Música ligada 🎶</span></button>
 <script>
 const DAYS=[
 {t:'Chegou, minha Clara!',e:'🌊',i:[['Manhã','Chegada e descanso','🛬'],['Tarde','Praia','🏖️'],['Noite','Hambúrguer','🍔']]},
@@ -456,6 +487,109 @@ function renderMap(){
   mapSel=tIdx>=0?tIdx:0;
   updateMapPanel();
 }
+/* Música de fundo: "Those Eyes", no player embutido do Spotify.
+   Ligada por padrão: o botão já nasce como "ligada" e a música começa no primeiro toque
+   em qualquer lugar da página (o navegador não libera som antes de um toque).
+   Quando começa, pula direto para perto do refrão (50s).
+   Se desligar no botão, a música para e fica desligada até ligar de novo. */
+const musicBtn=document.getElementById('musicBtn');
+const musicLbl=document.getElementById('musicLbl');
+const SP_START=50; /* segundos: perto do refrão */
+let musicOn=false;
+let spCtrl=null,spReady=false,spStarted=false,seeked=false,userGestured=false;
+function setMusic(on){
+  musicOn=on;
+  musicBtn.classList.toggle('on',on);
+  musicBtn.setAttribute('aria-pressed',on?'true':'false');
+  musicBtn.setAttribute('aria-label',on?'Desligar música de fundo':'Ligar música de fundo');
+  musicLbl.textContent=on?'Música ligada 🎶':'Música desligada 🎵';
+}
+function spPlay(){
+  if(!spCtrl||!spReady)return;
+  if(!seeked){seeked=true;try{spCtrl.seekTo(SP_START);}catch(e){}}
+  spCtrl.play();
+  spStarted=true;
+}
+function spPause(){
+  if(spCtrl&&spReady)spCtrl.pause();
+}
+window.onSpotifyIframeApiReady=function(IFrameAPI){
+  IFrameAPI.createController(document.getElementById('spEmbed'),{
+    width:'100%',height:80,
+    uri:'spotify:track:50x1Ic8CaXkYNvjmxe3WXy'
+  },function(ctrl){
+    spCtrl=ctrl;
+    ctrl.addListener('ready',function(){
+      spReady=true;
+      if(musicOn&&userGestured)spPlay();
+    });
+    ctrl.addListener('playback_update',function(ev){
+      /* Garante o pulo pro refrão mesmo se o seek inicial chegar antes da faixa carregar */
+      if(ev&&ev.data&&!seeked&&!ev.data.isPaused&&ev.data.position<SP_START*1000-3000){
+        seeked=true;
+        try{ctrl.seekTo(SP_START);}catch(e){}
+      }
+    });
+  });
+};
+(function(){
+  const s=document.createElement('script');
+  s.src='https://open.spotify.com/embed/iframe-api/v1';
+  s.async=true;
+  document.head.appendChild(s);
+})();
+musicBtn.addEventListener('click',()=>{
+  userGestured=true;
+  if(musicOn){
+    setMusic(false);
+    spPause();
+  }else{
+    setMusic(true);
+    spPlay();
+  }
+});
+setMusic(true);
+document.addEventListener('pointerdown',function firstTap(e){
+  if(e.target&&e.target.closest&&e.target.closest('#musicBtn'))return;
+  userGestured=true;
+  if(musicOn)spPlay();
+  if(spStarted)document.removeEventListener('pointerdown',firstTap);
+});
+/* Modo noturno automático: das 18h às 6h (horário do aparelho) o site fica escuro;
+   de dia, volta às cores claras. O botão troca na hora e a escolha fica salva no
+   navegador — com escolha salva, o automático não mexe mais. */
+const themeBtn=document.getElementById('themeBtn');
+const themeLbl=document.getElementById('themeLbl');
+const themeColor=document.getElementById('themeColor');
+let themeSaved=false;
+try{themeSaved=!!localStorage.getItem('aju-theme')}catch(e){}
+function autoTheme(){const h=new Date().getHours();return (h>=18||h<6)?'dark':'light';}
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  const dark=t==='dark';
+  /* Pinta o fundo direto no html e no body, além das variáveis do CSS: assim o
+     fundo da página inteira troca junto com os cartões, sem depender de
+     nenhuma regra de tema vencer a cascata no aparelho. */
+  document.documentElement.style.backgroundColor=dark?'#2b1322':'#ffffff';
+  document.documentElement.style.colorScheme=dark?'dark':'light';
+  if(document.body)document.body.style.backgroundColor=dark?'#2b1322':'#ffffff';
+  themeBtn.setAttribute('aria-pressed',dark?'true':'false');
+  themeBtn.setAttribute('aria-label',dark?'Mudar para modo dia':'Mudar para modo noite');
+  themeLbl.textContent=dark?'Modo noite 🌙':'Modo dia ☀️';
+  if(themeColor)themeColor.setAttribute('content',dark?'#2b1322':'#e0457b');
+}
+themeBtn.addEventListener('click',()=>{
+  const next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+  /* A escolha manual vale na hora e trava o automático, mesmo quando o
+     navegador bloqueia o localStorage (webview): antes o themeSaved=true
+     ficava dentro do try e, se o setItem falhasse, o intervalo de 60s
+     devolvia o site pro tema automático (escuro à noite). */
+  themeSaved=true;
+  try{localStorage.setItem('aju-theme',next);}catch(e){}
+  applyTheme(next);
+});
+applyTheme(document.documentElement.getAttribute('data-theme')||autoTheme());
+setInterval(()=>{if(!themeSaved)applyTheme(autoTheme());},60000);
 window.addEventListener('hashchange',()=>location.reload());
 render();
 renderMap();
