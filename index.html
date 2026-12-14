@@ -198,7 +198,32 @@ a.btn{text-decoration:none;text-align:center}
 .themebtn:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
 .spwrap{position:fixed;left:0;bottom:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;z-index:-1;line-height:0}
 .spwrap iframe{display:block;width:1px;height:1px;border:0}
-@media (prefers-reduced-motion:reduce){.beat,.btn.pulse,.mpt.today,.musicbtn.on .mdot{animation:none}.it{animation-duration:.01s}.fly{display:none}.opt:active{transform:none}}
+.giftbtn{position:relative;flex:none;width:52px;height:52px;border:0;border-radius:16px;background:var(--soft);display:grid;place-items:center;font-size:1.9rem;cursor:pointer;transition:transform .15s;padding:0}
+.giftbtn:active{transform:scale(.94)}
+.giftbtn:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.giftbtn[disabled]{cursor:not-allowed}
+.giftbtn:not(.open)[disabled] .giftico{filter:grayscale(.7);opacity:.55}
+.giftbtn.ready{animation:giftwiggle 1.8s ease-in-out infinite}
+@keyframes giftwiggle{0%,100%{transform:rotate(0)}5%{transform:rotate(-6deg) scale(1.06)}10%{transform:rotate(6deg)}15%{transform:rotate(-4deg)}20%{transform:rotate(0)}}
+.giftlock{position:absolute;right:-5px;bottom:-5px;font-size:.85rem;background:var(--card);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;box-shadow:var(--shadow)}
+.giftbody{flex:1;min-width:0}
+.giftmsg{display:block}
+.giftform{margin-top:10px}
+.giftform label{font-weight:700;font-size:.92rem;display:block;margin-bottom:6px}
+.giftrow{display:flex;gap:8px}
+.giftinput{flex:1;min-width:0;border:2px solid var(--soft);border-radius:12px;background:var(--card);color:var(--ink);font:600 1rem 'Nunito',system-ui,sans-serif;padding:11px 12px}
+.giftinput::placeholder{color:var(--mute)}
+.giftinput:focus{outline:3px solid var(--acc2);outline-offset:2px;border-color:var(--acc)}
+.giftgo{flex:none;border:0;border-radius:12px;background:var(--acc);color:var(--on-acc);font:700 1rem 'Nunito',system-ui,sans-serif;padding:11px 16px;cursor:pointer}
+.giftgo:active{transform:scale(.96)}
+.giftgo:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.gifterr{display:block;margin-top:6px;color:var(--acc);font-weight:700;font-size:.9rem;min-height:1.2em}
+.giftbtn.opening{animation:giftopen .65s ease forwards}
+@keyframes giftopen{0%{transform:scale(1) rotate(0)}30%{transform:scale(1.18) rotate(-8deg)}55%{transform:scale(1.28) rotate(8deg)}100%{transform:scale(1.1) rotate(0)}}
+.giftbtn.open{background:var(--acc);cursor:default}
+.giftform.shake{animation:giftshake .35s ease}
+@keyframes giftshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.beat,.btn.pulse,.mpt.today,.musicbtn.on .mdot,.giftbtn.ready,.giftbtn.opening,.giftform.shake{animation:none}.it{animation-duration:.01s}.fly{display:none}.opt:active{transform:none}}
 </style>
 </head>
 <body>
@@ -278,6 +303,12 @@ function saveFavs(){try{localStorage.setItem('aju-favs',JSON.stringify(favs))}ca
 let picks={};
 try{picks=JSON.parse(localStorage.getItem('aju-picks')||'{}')}catch(e){}
 function savePicks(){try{localStorage.setItem('aju-picks',JSON.stringify(picks))}catch(e){}}
+/* Presentes surpresa: Dia 2, Dia 5 e Dia 10 (índices 1, 4 e 9), nessa ordem.
+   Cada um só abre com o seu código, e o desbloqueio fica salvo no navegador. */
+const GIFT_CODES={1:'meupresente',4:'comcarinho',9:'prafechar'};
+let gifts={};
+try{gifts=JSON.parse(localStorage.getItem('aju-gifts')||'{}')}catch(e){}
+function saveGifts(){try{localStorage.setItem('aju-gifts',JSON.stringify(gifts))}catch(e){}}
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 function info(i){
   const d=new Date(2026,11,26+i);
@@ -304,7 +335,60 @@ function render(){
     const title=locked?'Surpresa do dia '+(i+1):D.t;
     card.innerHTML='<div class="top"><div class="badge">'+(locked?'🔒':D.e)+'</div><div><div class="dn">Dia '+(i+1)+(locked?'':' · '+title)+'</div><div class="dd">'+label+'</div></div></div>';
     const body=document.createElement('div');body.className='reveal hidden';
-    body.innerHTML=D.i.filter(x=>rev||x[0]!=='Surpresa').map((x,k)=>{const p=x[1].split('|');const pl=p[1]?'<span class="pl'+(rev?'':' lk')+'">'+(rev?'📍 '+p[1]:'🔒 o lugar só aparece no dia')+'</span>':'';return '<div class="it" style="animation-delay:'+(k*.25+.3)+'s"><span class="e">'+x[2]+'</span><div><b>'+x[0]+'</b>'+p[0]+pl+'</div></div>'}).join('');
+    body.innerHTML=D.i.map((x,k)=>{
+      if(x[0]==='Surpresa'){
+        /* O presente só fica clicável no próprio dia (e daí em diante);
+           antes disso aparece bloqueado. Na prévia (#teste) fica clicável. */
+        const unlocked=!!gifts[i];
+        const canOpen=diff<=0||preview;
+        const msg=unlocked?'Presente desbloqueado! 💗':(canOpen?'Você vai ganhar uma surpresa! Toca no presente e digita o código.':'Você vai ganhar uma surpresa! O presente abre no Dia '+(i+1)+'.');
+        return '<div class="it" style="animation-delay:'+(k*.25+.3)+'s">'
+          +'<button type="button" class="giftbtn'+(unlocked?' open':(canOpen?' ready':''))+'"'+(canOpen&&!unlocked?'':' disabled')
+          +' aria-label="'+(unlocked?'Presente desbloqueado':(canOpen?'Abrir o presente com código':'Presente bloqueado, abre no Dia '+(i+1)))+'">'
+          +'<span class="giftico" aria-hidden="true">'+(unlocked?'🎉':'🎁')+'</span>'
+          +(!unlocked&&!canOpen?'<span class="giftlock" aria-hidden="true">🔒</span>':'')
+          +'</button>'
+          +'<div class="giftbody"><b>Surpresa</b><span class="giftmsg">'+msg+'</span>'
+          +(canOpen&&!unlocked
+            ?'<div class="giftform hidden"><label for="gift-'+i+'">Digita o código do presente</label>'
+              +'<div class="giftrow"><input class="giftinput" id="gift-'+i+'" type="text" placeholder="Código do presente" autocomplete="off" autocapitalize="none" spellcheck="false">'
+              +'<button type="button" class="giftgo">Abrir</button></div>'
+              +'<span class="gifterr" role="alert"></span></div>'
+            :'')
+          +'</div></div>';
+      }
+      const p=x[1].split('|');const pl=p[1]?'<span class="pl'+(rev?'':' lk')+'">'+(rev?'📍 '+p[1]:'🔒 o lugar só aparece no dia')+'</span>':'';
+      return '<div class="it" style="animation-delay:'+(k*.25+.3)+'s"><span class="e">'+x[2]+'</span><div><b>'+x[0]+'</b>'+p[0]+pl+'</div></div>';
+    }).join('');
+    const gb=body.querySelector('.giftbtn');
+    if(gb&&!gb.disabled){
+      const form=body.querySelector('.giftform');
+      const inp=form.querySelector('.giftinput');
+      const go=form.querySelector('.giftgo');
+      const err=form.querySelector('.gifterr');
+      gb.onclick=()=>{form.classList.remove('hidden');inp.focus();};
+      const tryCode=()=>{
+        const val=inp.value.trim().toLowerCase().replace(/\s+/g,'');
+        if(val===GIFT_CODES[i]){
+          gifts[i]=1;saveGifts();
+          err.textContent='';go.disabled=true;inp.disabled=true;
+          gb.classList.remove('ready');gb.classList.add('opening');hearts(gb);
+          setTimeout(()=>{
+            gb.disabled=true;gb.classList.remove('opening');gb.classList.add('open');
+            gb.setAttribute('aria-label','Presente desbloqueado');
+            gb.querySelector('.giftico').textContent='🎉';
+            body.querySelector('.giftmsg').textContent='Presente desbloqueado! 💗';
+            form.classList.add('hidden');
+          },650);
+        }else{
+          err.textContent='Código errado, tenta de novo 💭';
+          form.classList.remove('shake');void form.offsetWidth;form.classList.add('shake');
+          inp.select();
+        }
+      };
+      go.onclick=tryCode;
+      inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryCode();}});
+    }
     if(isToday){
     const fav=document.createElement('div');fav.className='fav';
     const flab=document.createElement('label');flab.textContent='O que você mais gostou hoje? 💗';flab.htmlFor='fav-'+i;fav.appendChild(flab);
