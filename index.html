@@ -238,7 +238,7 @@ a.btn{text-decoration:none;text-align:center}
 </main>
 <button type="button" class="themebtn" id="themeBtn" aria-pressed="false" aria-label="Trocar entre modo dia e modo noite"><span id="themeLbl">Modo dia ☀️</span></button>
 <div class="spwrap" id="spWrap"><div id="spEmbed"></div></div>
-<button type="button" class="musicbtn on" id="musicBtn" aria-pressed="true" aria-label="Desligar música de fundo"><span class="mdot" aria-hidden="true"></span><span id="musicLbl">Música ligada 🎶</span></button>
+<button type="button" class="musicbtn" id="musicBtn" aria-pressed="false" aria-label="Ligar música de fundo"><span class="mdot" aria-hidden="true"></span><span id="musicLbl">Música desligada 🎵</span></button>
 <script>
 const DAYS=[
 {t:'Chegou, minha Clara!',e:'🌊',i:[['Manhã','Chegada e descanso','🛬'],['Tarde','Praia','🏖️'],['Noite','Hambúrguer','🍔']]},
@@ -488,8 +488,8 @@ function renderMap(){
   updateMapPanel();
 }
 /* Música de fundo: "Those Eyes", no player embutido do Spotify.
-   Ligada por padrão: o botão já nasce como "ligada" e a música começa no primeiro toque
-   em qualquer lugar da página (o navegador não libera som antes de um toque).
+   Desligada por padrão: o botão já nasce como "desligada" e a música só começa
+   se tocar no botão para ligar (nada toca no primeiro toque na página).
    Quando começa, pula direto para perto do refrão (50s).
    Se desligar no botão, a música para e fica desligada até ligar de novo. */
 const musicBtn=document.getElementById('musicBtn');
@@ -548,13 +548,7 @@ musicBtn.addEventListener('click',()=>{
     spPlay();
   }
 });
-setMusic(true);
-document.addEventListener('pointerdown',function firstTap(e){
-  if(e.target&&e.target.closest&&e.target.closest('#musicBtn'))return;
-  userGestured=true;
-  if(musicOn)spPlay();
-  if(spStarted)document.removeEventListener('pointerdown',firstTap);
-});
+setMusic(false);
 /* Modo noturno automático: das 18h às 6h (horário do aparelho) o site fica escuro;
    de dia, volta às cores claras. O botão troca na hora e a escolha fica salva no
    navegador — com escolha salva, o automático não mexe mais. */
