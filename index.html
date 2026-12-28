@@ -155,10 +155,10 @@ a.btn{text-decoration:none;text-align:center}
 .lb{position:fixed;inset:0;background:rgba(20,5,12,.94);display:none;place-items:center;z-index:200;padding:18px;padding-bottom:max(env(safe-area-inset-bottom,0px),18px)}
 .lb.open{display:grid}
 .lb img{max-width:100%;max-height:82vh;width:auto;height:auto;border-radius:14px;object-fit:contain}
-.lbclose{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;width:46px;height:46px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:1.35rem;cursor:pointer;line-height:1}
+.lbclose{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);left:50%;transform:translateX(-50%);width:52px;height:52px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:1.4rem;cursor:pointer;line-height:1;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .lbnav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:1.5rem;cursor:pointer;line-height:1}
 .lbprev{left:10px}.lbnext{right:10px}
-.lbcount{position:absolute;left:0;right:0;bottom:max(env(safe-area-inset-bottom,0px),16px);text-align:center;color:#fff;font-weight:700;font-size:.95rem}
+.lbcount{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 88px);text-align:center;color:#fff;font-weight:700;font-size:.95rem}
 .tmap{position:relative;margin-top:12px;border-radius:16px;overflow:hidden;aspect-ratio:400/340;border:3px solid #8a5a2b;
   background:linear-gradient(90deg,#f7d774 0 25%,#f2cb5e 25% 50%,#f7d774 50% 75%,#f2cb5e 75% 100%);
   box-shadow:inset 0 0 44px rgba(138,90,43,.28)}
@@ -180,15 +180,6 @@ a.btn{text-decoration:none;text-align:center}
 .mflag{position:absolute;font-size:1.5rem;line-height:1;transform:translate(10px,-40px);pointer-events:none}
 .mpanel{margin-top:14px}
 .mhint{text-align:center;color:var(--mute);font-size:.95rem;margin:6px 0 0}
-.musicbtn{position:fixed;right:16px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px);z-index:60;
-  display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border:0;border-radius:999px;cursor:pointer;
-  background:var(--acc);color:var(--on-acc);font:700 .98rem 'Nunito',system-ui,sans-serif;box-shadow:0 8px 24px rgba(74,31,51,.35);
-  transition:transform .15s,background .2s}
-.musicbtn:active{transform:scale(.96)}
-.musicbtn:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
-.musicbtn .mdot{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.55;flex:none}
-.musicbtn.on{background:var(--card);color:var(--acc)}
-.musicbtn.on .mdot{opacity:1;animation:mpulse 1.4s ease-in-out infinite}
 @keyframes mpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
 .themebtn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;z-index:60;
   display:inline-flex;align-items:center;gap:7px;padding:11px 16px;border:0;border-radius:999px;cursor:pointer;
@@ -196,8 +187,6 @@ a.btn{text-decoration:none;text-align:center}
   transition:transform .15s}
 .themebtn:active{transform:scale(.96)}
 .themebtn:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
-.spwrap{position:fixed;left:0;bottom:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;z-index:-1;line-height:0}
-.spwrap iframe{display:block;width:1px;height:1px;border:0}
 .giftbtn{position:relative;flex:none;width:52px;height:52px;border:0;border-radius:16px;background:var(--soft);display:grid;place-items:center;font-size:1.9rem;cursor:pointer;transition:transform .15s;padding:0}
 .giftbtn:active{transform:scale(.94)}
 .giftbtn:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
@@ -223,7 +212,7 @@ a.btn{text-decoration:none;text-align:center}
 .giftbtn.open{background:var(--acc);cursor:default}
 .giftform.shake{animation:giftshake .35s ease}
 @keyframes giftshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-@media (prefers-reduced-motion:reduce){.beat,.btn.pulse,.mpt.today,.musicbtn.on .mdot,.giftbtn.ready,.giftbtn.opening,.giftform.shake{animation:none}.it{animation-duration:.01s}.fly{display:none}.opt:active{transform:none}}
+@media (prefers-reduced-motion:reduce){.beat,.btn.pulse,.mpt.today,.giftbtn.ready,.giftbtn.opening,.giftform.shake{animation:none}.it{animation-duration:.01s}.fly{display:none}.opt:active{transform:none}}
 </style>
 </head>
 <body>
@@ -262,8 +251,6 @@ a.btn{text-decoration:none;text-align:center}
   <p class="note" id="note">Feito por: mourasamp</p>
 </main>
 <button type="button" class="themebtn" id="themeBtn" aria-pressed="false" aria-label="Trocar entre modo dia e modo noite"><span id="themeLbl">Modo dia ☀️</span></button>
-<div class="spwrap" id="spWrap"><div id="spEmbed"></div></div>
-<button type="button" class="musicbtn" id="musicBtn" aria-pressed="false" aria-label="Ligar música de fundo"><span class="mdot" aria-hidden="true"></span><span id="musicLbl">Música desligada 🎵</span></button>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto do dia">
   <img id="lbImg" src="" alt="">
   <button type="button" class="lbclose" id="lbClose" aria-label="Fechar foto">✕</button>
@@ -587,68 +574,6 @@ function renderMap(){
   mapSel=tIdx>=0?tIdx:0;
   updateMapPanel();
 }
-/* Música de fundo: "Those Eyes", no player embutido do Spotify.
-   Desligada por padrão: o botão já nasce como "desligada" e a música só começa
-   se tocar no botão para ligar (nada toca no primeiro toque na página).
-   Quando começa, pula direto para perto do refrão (50s).
-   Se desligar no botão, a música para e fica desligada até ligar de novo. */
-const musicBtn=document.getElementById('musicBtn');
-const musicLbl=document.getElementById('musicLbl');
-const SP_START=50; /* segundos: perto do refrão */
-let musicOn=false;
-let spCtrl=null,spReady=false,spStarted=false,seeked=false,userGestured=false;
-function setMusic(on){
-  musicOn=on;
-  musicBtn.classList.toggle('on',on);
-  musicBtn.setAttribute('aria-pressed',on?'true':'false');
-  musicBtn.setAttribute('aria-label',on?'Desligar música de fundo':'Ligar música de fundo');
-  musicLbl.textContent=on?'Música ligada 🎶':'Música desligada 🎵';
-}
-function spPlay(){
-  if(!spCtrl||!spReady)return;
-  if(!seeked){seeked=true;try{spCtrl.seekTo(SP_START);}catch(e){}}
-  spCtrl.play();
-  spStarted=true;
-}
-function spPause(){
-  if(spCtrl&&spReady)spCtrl.pause();
-}
-window.onSpotifyIframeApiReady=function(IFrameAPI){
-  IFrameAPI.createController(document.getElementById('spEmbed'),{
-    width:'100%',height:80,
-    uri:'spotify:track:50x1Ic8CaXkYNvjmxe3WXy'
-  },function(ctrl){
-    spCtrl=ctrl;
-    ctrl.addListener('ready',function(){
-      spReady=true;
-      if(musicOn&&userGestured)spPlay();
-    });
-    ctrl.addListener('playback_update',function(ev){
-      /* Garante o pulo pro refrão mesmo se o seek inicial chegar antes da faixa carregar */
-      if(ev&&ev.data&&!seeked&&!ev.data.isPaused&&ev.data.position<SP_START*1000-3000){
-        seeked=true;
-        try{ctrl.seekTo(SP_START);}catch(e){}
-      }
-    });
-  });
-};
-(function(){
-  const s=document.createElement('script');
-  s.src='https://open.spotify.com/embed/iframe-api/v1';
-  s.async=true;
-  document.head.appendChild(s);
-})();
-musicBtn.addEventListener('click',()=>{
-  userGestured=true;
-  if(musicOn){
-    setMusic(false);
-    spPause();
-  }else{
-    setMusic(true);
-    spPlay();
-  }
-});
-setMusic(false);
 /* Modo noturno automático: das 18h às 6h (horário do aparelho) o site fica escuro;
    de dia, volta às cores claras. O botão troca na hora e a escolha fica salva no
    navegador — com escolha salva, o automático não mexe mais. */
