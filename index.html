@@ -264,6 +264,11 @@ a.btn{text-decoration:none;text-align:center}
 <button type="button" class="themebtn" id="themeBtn" aria-pressed="false" aria-label="Trocar entre modo dia e modo noite"><span id="themeLbl">Modo dia ☀️</span></button>
 <div class="spwrap" id="spWrap"><div id="spEmbed"></div></div>
 <button type="button" class="musicbtn" id="musicBtn" aria-pressed="false" aria-label="Ligar música de fundo"><span class="mdot" aria-hidden="true"></span><span id="musicLbl">Música desligada 🎵</span></button>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto do dia">
+  <img id="lbImg" src="" alt="">
+  <button type="button" class="lbclose" id="lbClose" aria-label="Fechar foto">✕</button>
+  <div class="lbcount" id="lbCount"></div>
+</div>
 <script>
 const DAYS=[
 {t:'Chegou, minha Clara!',e:'🌊',i:[['Manhã','Chegada e descanso','🛬'],['Tarde','Praia','🏖️'],['Noite','Hambúrguer','🍔']]},
@@ -518,6 +523,17 @@ function smoothPath(p){
   }
   return d;
 }
+function openPhoto(i){
+  if(!DPHOTOS[i])return;
+  const lb=document.getElementById('lb');const im=document.getElementById('lbImg');
+  im.src=DPHOTOS[i];im.alt='Foto do Dia '+(i+1);
+  document.getElementById('lbCount').textContent='Dia '+(i+1)+' · '+DAYS[i].t;
+  lb.classList.add('open');
+}
+function closePhoto(){document.getElementById('lb').classList.remove('open');}
+document.getElementById('lbClose').onclick=closePhoto;
+document.getElementById('lb').addEventListener('click',e=>{if(e.target.id==='lb')closePhoto();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto();});
 function updateMapPanel(){
   const panel=document.getElementById('mpanel');if(!panel)return;
   document.querySelectorAll('.mpt').forEach((b,k)=>b.classList.toggle('sel',k===mapSel));
@@ -555,7 +571,7 @@ function renderMap(){
     if(DPHOTOS[i]){const im=document.createElement('img');im.src=DPHOTOS[i];im.alt='';th.appendChild(im);}
     else{th.textContent='💗';}
     b.appendChild(th);
-    b.onclick=()=>{mapSel=i;updateMapPanel();};
+    b.onclick=()=>{mapSel=i;updateMapPanel();openPhoto(i);};
     map.appendChild(b);
     if(i===9){
       const x=document.createElement('span');x.className='mx';x.textContent='✕';
